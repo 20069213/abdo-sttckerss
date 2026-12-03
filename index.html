@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>ABDO STICKERS</title>
+
+<style>
+:root{
+ --green:#20b96b;
+ --dark:#17231d;
+ --muted:#718078;
+ --line:#e7eee9;
+ --bg:#f5f8f6;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--dark);
+ font-family:system-ui, sans-serif;
+}
+header{
+ background:white;
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.nav{
+ max-width:1100px;
+ margin:auto;
+ padding:14px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.brand{
+ font-weight:900;
+ font-size:21px;
+}
+.brand span{color:var(--green)}
+.pill{
+ background:#e9f9f0;
+ color:#13864b;
+ border-radius:30px;
+ padding:7px 12px;
+ font-size:12px;
+ font-weight:700;
+}
+main{
+ max-width:1100px;
+ margin:24px auto;
+ padding:0 16px;
+}
+.hero{
+ background:linear-gradient(120deg,#fff,#eaf9f0);
+ border:1px solid var(--line);
+ border-radius:24px;
+ padding:25px;
+ margin-bottom:18px;
+}
+h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}
+.hero p{color:var(--muted);line-height:1.8;margin:0}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:18px;
+ box-shadow:0 8px 28px #183d2410;
+}
+h2{font-size:18px;margin:0 0 14px}
+.field{margin:12px 0}
+.field label{
+ display:block;
+ font-weight:700;
+ font-size:13px;
+ margin-bottom:7px;
+}
+input,select,button{font:inherit}
+input[type=text],input[type=number],select{
+ width:100%;
+ border:1px solid #dce7df;
+ border-radius:12px;
+ padding:11px;
+ background:white;
+ color:var(--dark);
+}
+input[type=file]{
+ width:100%;
+ padding:10px;
+ background:#f8fbf9;
+ border:1px dashed #b9cbbf;
+ border-radius:12px;
+}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1;min-width:110px}
+button{
+ border:0;
+ border-radius:12px;
+ padding:11px 14px;
+ font-weight:800;
+ cursor:pointer;
+ background:#edf4ef;
+ color:#1d3928;
+}
+button.primary{background:var(--green);color:white}
+button.dark{background:#172b20;color:white}
+.canvas-wrap{
+ background:#f0f3f1;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:12px;
+ display:grid;
+ place-items:center;
+ min-height:300px;
+}
+canvas{
+ max-width:100%;
+ max-height:390px;
+ object-fit:contain;
+}
+.hint{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.7;
+}
+.tools{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(105px,1fr));
+ gap:10px;
+}
+.tile{
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:7px;
+ background:white;
+ text-align:center;
+}
+.tile img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:contain;
+ background:#f6f8f7;
+ border-radius:9px;
+}
+.tile small{
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ margin:5px;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:25px;
+}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .hero{padding:20px}
+ .panel{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <div class="brand">ABDO <span>STICKERS</span></div>
+  <div class="pill">STICKER STUDIO</div>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <h1>اصنع ملصقاتك بنفسك ✨</h1>
+ <p>
+ ارفع صورة وعدّلها وأضف كتابة وإيموجي،
+ واحفظ ملصقاتك أو اجمعها في حزمة قابلة للتنزيل.
+ </p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+<h2>🎨 استوديو التصميم</h2>
+
+<div class="field">
+<label>اختر صورة</label>
+<input id="file" type="file" accept="image/*">
+</div>
+
+<div class="field">
+<label>إضافة كتابة</label>
+<input id="caption" type="text" placeholder="اكتب على الملصق...">
+</div>
+
+<div class="row">
+<div class="field">
+<label>لون الكتابة</label>
+<input id="color" type="color" value="#ffffff">
+</div>
+
+<div class="field">
+<label>حجم الكتابة</label>
+<input id="fontSize" type="number" min="12" max="100" value="34">
+</div>
+</div>
+
+<div class="field">
+<label>إضافة إيموجي</label>
+<div class="row">
+<select id="emoji">
+<option value="">اختر إيموجي</option>
+<option>😂</option>
+<option>❤️</option>
+<option>🔥</option>
+<option>😍</option>
+<option>👍</option>
+<option>🥳</option>
+<option>😭</option>
+<option>😎</option>
+<option>💯</option>
+<option>✨</option>
+</select>
+<button id="addEmoji">إضافة</button>
+</div>
+</div>
+
+<div class="tools">
+<button id="removeBg">إزالة الخلفية</button>
+<button id="reset">إعادة ضبط</button>
+<button id="save" class="primary">حفظ الملصق</button>
+<button id="download">تنزيل PNG</button>
+</div>
+
+<p class="hint">
+إزالة الخلفية هنا تجريبية للألوان القريبة من زوايا الصورة.
+</p>
+</section>
+
+<section class="panel">
+<h2>👀 معاينة الملصق</h2>
+<div class="canvas-wrap">
+<canvas id="canvas" width="512" height="512"></canvas>
+</div>
+<p class="hint">خلفية شفافة ومساحة مربعة للملصق.</p>
+</section>
+
+<section class="panel">
+<h2>📦 إنشاء حزمة ملصقات</h2>
+
+<div class="field">
+<label>اسم الحزمة</label>
+<input id="packName" type="text" value="ABDO Sticker Pack">
+</div>
+
+<div class="field">
+<label>اسم المنشئ</label>
+<input id="creator" type="text" value="ABDO STICKERS">
+</div>
+
+<div class="row">
+<button id="exportPack" class="primary">تنزيل الحزمة ZIP</button>
+<button id="clearGallery">مسح المعرض</button>
+</div>
+
+<p class="hint">
+الحزمة تجمع صور PNG. يلزم تحويلها لصيغة WebP
+واستيفاء متطلبات واتساب قبل الاستيراد.
+</p>
+</section>
+
+<section class="panel">
+<h2>🖼️ معرض ملصقاتك
+<span id="count" class="pill">0</span>
+</h2>
+<div id="gallery" class="gallery">
+<p class="hint">لم تحفظ أي ملصق بعد.</p>
+</div>
+</section>
+
+<section class="panel" style="grid-column:1/-1">
+<h2>🎞️ الملصقات المتحركة GIF</h2>
+<p class="hint">
+ارفع صورة ثم اضغط إنشاء GIF لعمل حركة بسيطة.
+</p>
+<div class="row">
+<button id="makeGif">إنشاء GIF متحرك</button>
+<a id="gifLink" style="display:none" download="abdo-sticker.gif">
+تنزيل GIF
+</a>
+</div>
+<p id="gifStatus" class="hint"></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+ABDO STICKERS • صُنع بإبداعك 💚
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+
+let baseImage=null;
+let saved=JSON.parse(
+ localStorage.getItem('abdo_stickers_gallery')||'[]'
+);
+let addedEmojis=[];
+
+const $=id=>document.getElementById(id);
+
+function draw(){
+ ctx.clearRect(0,0,512,512);
+
+ if(baseImage){
+  let s=Math.min(
+   460/baseImage.width,
+   460/baseImage.height
+  );
+
+  let w=baseImage.width*s;
+  let h=baseImage.height*s;
+
+  ctx.drawImage(
+   baseImage,
+   (512-w)/2,
+   (512-h)/2,
+   w,
+   h
+  );
+ }
+
+ const text=$('caption').value.trim();
+
+ if(text){
+  let size=Math.max(
+   12,
+   Math.min(100,Number($('fontSize').value)||34)
+  );
+
+  ctx.font=`bold ${size}px system-ui`;
+  ctx.textAlign='center';
+  ctx.lineWidth=Math.max(3,size/10);
+  ctx.strokeStyle='#17231d';
+  ctx.fillStyle=$('color').value;
+
+  ctx.strokeText(text,256,470,480);
+  ctx.fillText(text,256,470,480);
+ }
+
+ addedEmojis.forEach((e,i)=>{
+  ctx.font='54px system-ui';
+  ctx.textAlign='center';
+
+  ctx.fillText(
+   e,
+   256+(i%3-1)*110,
+   100+Math.floor(i/3)*70
+  );
+ });
+}
+
+// رفع الصورة
+$('file').addEventListener('change',e=>{
+ let f=e.target.files[0];
+ if(!f)return;
+
+ if(!f.type.startsWith('image/')){
+  alert('اختر ملف صورة');
+  return;
+ }
+
+ let r=new FileReader();
+
+ r.onload=()=>{
+  let im=new Image();
+
+  im.onload=()=>{
+   baseImage=im;
+   addedEmojis=[];
+   draw();
+  };
+
+  im.src=r.result;
+ };
+
+ r.readAsDataURL(f);
+});
+
+// تحديث الكتابة
+['caption','color','fontSize'].forEach(id=>{
+ $(id).addEventListener('input',draw);
+});
+
+// إضافة إيموجي
+$('addEmoji').onclick=()=>{
+ let e=$('emoji').value;
+
+ if(e){
+  addedEmojis.push(e);
+  draw();
+ }
+};
+
+// إعادة ضبط
+$('reset').onclick=()=>{
+ baseImage=null;
+ addedEmojis=[];
+ $('caption').value='';
+ $('file').value='';
+ draw();
+};
+
+// إزالة لون الخلفية
+$('removeBg').onclick=()=>{
+ if(!baseImage){
+  alert('ارفع صورة أولاً');
+  return;
+ }
+
+ let off=document.createElement('canvas');
+ off.width=512;
+ off.height=512;
+
+ let o=off.getContext('2d');
+
+ let s=Math.min(
+  460/baseImage.width,
+  460/baseImage.height
+ );
+
+ let w=baseImage.width*s;
+ let h=baseImage.height*s;
+
+ o.drawImage(
+  baseImage,
+  (512-w)/2,
+  (512-h)/2,
+  w,
+  h
+ );
+
+ let d=o.getImageData(0,0,512,512);
+ let a=d.data;
+
+ let samples=[
+  [0,0],
+  [511,0],
+  [0,511],
+  [511,511]
+ ].map(([x,y])=>{
+  let i=(y*512+x)*4;
+  return [a[i],a[i+1],a[i+2]];
+ });
+
+ let avg=samples[0].map((_,k)=>
+  samples.reduce((v,c)=>v+c[k],0)/4
+ );
+
+ for(let i=0;i<a.length;i+=4){
+  let dist=Math.hypot(
+   a[i]-avg[0],
+   a[i+1]-avg[1],
+   a[i+2]-avg[2]
+  );
+
+  if(dist<48)a[i+3]=0;
+ }
+
+ o.putImageData(d,0,0);
+
+ let im=new Image();
+
+ im.onload=()=>{
+  baseImage=im;
+  draw();
+ };
+
+ im.src=off.toDataURL();
+};
+
+// تحويل الصورة إلى PNG
+function png(){
+ return canvas.toDataURL('image/png');
+}
+
+// تحديث المعرض
+function renderGallery(){
+
+ try{
+  localStorage.setItem(
+   'abdo_stickers_gallery',
+   JSON.stringify(saved)
+  );
+ }catch(e){}
+
+ $('count').textContent=saved.length;
+ $('gallery').innerHTML='';
+
+ if(!saved.length){
+  $('gallery').innerHTML=
+   '<p class="hint">لم تحفظ أي ملصق بعد.</p>';
+  return;
+ }
+
+ saved.forEach((item,i)=>{
+
+  let d=document.createElement('div');
+  d.className='tile';
+
+  let im=document.createElement('img');
+  im.src=item.data;
+
+  let sm=document.createElement('small');
+  sm.textContent=item.name;
+
+  let b=document.createElement('button');
+  b.textContent='حذف';
+
+  b.onclick=()=>{
+   saved.splice(i,1);
+   renderGallery();
+  };
+
+  d.append(im,sm,b);
+  $('gallery').append(d);
+ });
+}
+
+// حفظ الملصق
+$('save').onclick=()=>{
+ if(!baseImage){
+  alert('ارفع صورة أولاً');
+  return;
+ }
+
+ saved.push({
+  name:'sticker-'+(saved.length+1)+'.png',
+  data:png()
+ });
+
+ renderGallery();
+ alert('تم حفظ الملصق');
+};
+
+// تنزيل PNG
+$('download').onclick=()=>{
+ if(!baseImage){
+  alert('ارفع صورة أولاً');
+  return;
+ }
+
+ let a=document.createElement('a');
+ a.href=png();
+ a.download='abdo-sticker.png';
+ a.click();
+};
+
+// مسح المعرض
+$('clearGallery').onclick=()=>{
+ if(confirm('هل تريد مسح كل الملصقات؟')){
+  saved=[];
+  renderGallery();
+ }
+};
+
+// تصدير الحزمة
+$('exportPack').onclick=async()=>{
+
+ if(!saved.length){
+  alert('احفظ ملصقاً واحداً على الأقل');
+  return;
+ }
+
+ if(typeof JSZip==='undefined'){
+  alert('تعذر تحميل أداة ZIP. تأكد من الإنترنت.');
+  return;
+ }
+
+ let z=new JSZip();
+ let folder=z.folder('ABDO-STICKERS');
+
+ saved.forEach((x,i)=>{
+  folder.file(
+   `sticker-${i+1}.png`,
+   x.data.split(',')[1],
+   {base64:true}
+  );
+ });
+
+ folder.file(
+  'README.txt',
+  `Pack: ${$('packName').value}
+Creator: ${$('creator').value}
+Contains PNG images.`
+ );
+
+ let blob=await z.generateAsync({type:'blob'});
+ let url=URL.createObjectURL(blob);
+
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='ABDO-STICKERS.zip';
+ a.click();
+
+ URL.revokeObjectURL(url);
+};
+
+// إنشاء GIF
+$('makeGif').onclick=()=>{
+
+ if(!baseImage){
+  alert('ارفع صورة أولاً');
+  return;
+ }
+
+ if(typeof GIF==='undefined'){
+  $('gifStatus').textContent=
+   'تعذر تحميل مكتبة GIF. تأكد من الإنترنت.';
+  return;
+ }
+
+ $('gifStatus').textContent='جاري إنشاء الحركة...';
+
+ try{
+
+  let gif=new GIF({
+   workers:2,
+   quality:12,
+   width:512,
+   height:512,
+   workerScript:
+   'https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.worker.js'
+  });
+
+  let frame=document.createElement('canvas');
+  frame.width=512;
+  frame.height=512;
+
+  let f=frame.getContext('2d');
+
+  for(let n=0;n<8;n++){
+
+   f.clearRect(0,0,512,512);
+
+   let scale=0.88+n*0.017;
+   let w=512*scale;
+   let h=512*scale;
+
+   f.drawImage(
+    canvas,
+    (512-w)/2,
+    (512-h)/2,
+    w,
+    h
+   );
+
+   gif.addFrame(frame,{
+    copy:true,
+    delay:130
+   });
+  }
+
+  gif.on('finished',blob=>{
+
+   let url=URL.createObjectURL(blob);
+
+   $('gifLink').href=url;
+   $('gifLink').style.display='inline';
+   $('gifStatus').textContent='تم إنشاء GIF بنجاح.';
+  });
+
+  gif.on('progress',p=>{
+   $('gifStatus').textContent=
+   'جاري الإنشاء: '+Math.round(p*100)+'%';
+  });
+
+  gif.render();
+
+ }catch(e){
+
+  $('gifStatus').textContent=
+  'حدث خطأ: '+e.message;
+ }
+};
+
+draw();
+renderGallery();
+
+</script>
+</body>
+</html>
