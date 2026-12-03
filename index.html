@@ -1,65 +1,257 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#103d32">
+  <meta name="description" content="ABDO STICKERS - اصنع وشارك ملصقاتك">
   <title>ABDO STICKERS | عالم الملصقات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">A</span><span>ABDO <b>STICKERS</b><small>اصنع ملصقك بطريقتك</small></span></a>
-  <nav><a href="#gallery">المعرض</a><a href="#studio">اصنع ملصق</a><a href="#packs">الحزم</a><a href="#about">عن الموقع</a></nav>
-  <div class="account"><span id="userLabel">زائر</span><button class="btn btn-gold" id="loginBtn">تسجيل الدخول</button><button class="btn btn-outline hidden" id="logoutBtn">خروج</button></div>
+  <a class="brand" href="#">
+    <span class="brand-mark">A</span>
+    <span>ABDO <b>STICKERS</b><small>اصنع ملصقك بطريقتك</small></span>
+  </a>
+
+  <nav>
+    <a href="#gallery">المعرض</a>
+    <a href="#studio">اصنع ملصق</a>
+    <a href="#packs">الحزم</a>
+    <a href="#about">عن الموقع</a>
+  </nav>
+
+  <div class="account">
+    <span>مرحباً بك 💚</span>
+  </div>
 </header>
+
 <main>
+
 <section class="hero">
   <div class="hero-copy">
-    <span class="eyebrow">ملصقات • صور • حركة • صوت</span>
+    <span class="eyebrow">ملصقات • صور • حركة • إبداع</span>
     <h1>خلّي محادثاتك<br><em>ليها طابعك الخاص</em></h1>
-    <p>اكتشف ملصقات جديدة، اصنع تصميمك، وارفع مقاطعك المصورة مع الصوت المصاحب لها.</p>
-    <div class="hero-actions"><a class="btn btn-gold" href="#studio">ابدأ صناعة ملصق</a><a class="btn btn-light" href="#gallery">تصفح المعرض</a></div>
-    <div class="hero-stats"><div><b id="stickerCount">—</b><span>تصميم منشور</span></div><div><b>24/7</b><span>متاح من هاتفك</span></div><div><b>ABDO</b><span>مجتمع الملصقات</span></div></div>
+    <p>
+      اكتشف ملصقات جديدة، اصنع تصميمك الخاص،
+      وشارك إبداعاتك مع الجميع بسهولة.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#studio">ابدأ صناعة ملصق</a>
+      <a class="btn btn-light" href="#gallery">تصفح المعرض</a>
+    </div>
+
+    <div class="hero-stats">
+      <div><b id="stickerCount">—</b><span>تصميم منشور</span></div>
+      <div><b>24/7</b><span>متاح من هاتفك</span></div>
+      <div><b>ABDO</b><span>مجتمع الملصقات</span></div>
+    </div>
   </div>
-  <div class="hero-art"><div class="art-glow"></div><div class="sticker-sample sample-one">😂</div><div class="sticker-sample sample-two">🔥</div><div class="sticker-sample sample-three">❤️</div><div class="sample-card"><div class="sample-top">ABDO STICKERS <span>● ● ●</span></div><div class="sample-emoji">😎</div><b>خليك مميز</b><small>ملصقاتك في مكان واحد</small></div></div>
+
+  <div class="hero-art">
+    <div class="art-glow"></div>
+    <div class="sticker-sample sample-one">😂</div>
+    <div class="sticker-sample sample-two">🔥</div>
+    <div class="sticker-sample sample-three">❤️</div>
+    <div class="sample-card">
+      <div class="sample-top">ABDO STICKERS <span>● ● ●</span></div>
+      <div class="sample-emoji">😎</div>
+      <b>خليك مميز</b>
+      <small>ملصقاتك في مكان واحد</small>
+    </div>
+  </div>
 </section>
+
 <section class="section" id="gallery">
-  <div class="section-heading"><div><span class="eyebrow">اكتشف الجديد</span><h2>معرض الملصقات</h2><p>التصاميم المنشورة بعد مراجعتها</p></div><div class="filters"><input id="searchInput" placeholder="ابحث عن ملصق..."><select id="categoryFilter"><option value="">كل الأقسام</option><option>ضحك</option><option>ردود</option><option>حب</option><option>ألعاب</option><option>منوعات</option></select></div></div>
-  <div id="galleryGrid" class="gallery-grid"><div class="empty-state">سجّل الدخول أو انتظر تحميل المعرض...</div></div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">اكتشف الجديد</span>
+      <h2>معرض الملصقات</h2>
+      <p>تصفح الملصقات المنشورة للجميع</p>
+    </div>
+
+    <div class="filters">
+      <input id="searchInput" placeholder="ابحث عن ملصق...">
+      <select id="categoryFilter">
+        <option value="">كل الأقسام</option>
+        <option>ضحك</option>
+        <option>ردود</option>
+        <option>حب</option>
+        <option>ألعاب</option>
+        <option>منوعات</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="galleryGrid" class="gallery-grid">
+    <div class="empty-state">جارٍ تحميل المعرض...</div>
+  </div>
 </section>
+
 <section class="section studio-section" id="studio">
-  <div class="section-heading"><div><span class="eyebrow">مساحتك الإبداعية</span><h2>استوديو صناعة الملصقات</h2><p>ارفع صورة أو مقطع، أضف كتابة وإيموجي، ثم انشره في المعرض.</p></div></div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">مساحتك الإبداعية</span>
+      <h2>استوديو صناعة الملصقات</h2>
+      <p>ارفع صورة أو مقطع، أضف كتابة وإيموجي، ثم أرسل تصميمك للمراجعة.</p>
+    </div>
+  </div>
+
   <div class="studio-grid">
     <div class="editor-panel">
-      <label class="upload-zone" for="mediaFile"><span class="upload-icon">＋</span><b>اختر صورة أو GIF أو فيديو</b><small>PNG, JPG, WEBP, GIF, MP4</small><input id="mediaFile" type="file" accept="image/*,video/mp4,video/webm"></label>
-      <div class="preview-wrap" id="previewWrap"><div class="preview-placeholder">ستظهر معاينة التصميم هنا</div></div>
+
+      <label class="upload-zone" for="mediaFile">
+        <span class="upload-icon">＋</span>
+        <b>اختر صورة أو GIF أو فيديو</b>
+        <small>PNG, JPG, WEBP, GIF, MP4</small>
+        <input id="mediaFile" type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">
+      </label>
+
+      <div class="preview-wrap" id="previewWrap">
+        <div class="preview-placeholder">ستظهر معاينة التصميم هنا</div>
+      </div>
+
       <div class="editor-tools">
-        <label>اكتب على الملصق<input id="captionInput" maxlength="60" placeholder="اكتب عبارة قصيرة..."></label>
-        <label>إيموجي<select id="emojiInput"><option value="">بدون</option><option>😂</option><option>❤️</option><option>🔥</option><option>😎</option><option>😭</option><option>👍</option><option>🤔</option><option>🥰</option></select></label>
-        <label>اسم الملصق<input id="titleInput" maxlength="50" placeholder="مثال: ضحكة جامدة"></label>
-        <label>القسم<select id="newCategory"><option>ضحك</option><option>ردود</option><option>حب</option><option>ألعاب</option><option>منوعات</option></select></label>
-        <label class="full">صوت اختياري للمقطع <input id="audioFile" type="file" accept="audio/*"></label>
-        <p class="hint full">الصوت يُرفق كملف صوتي منفصل ويظهر مع المقطع داخل الموقع. واتساب لا يدمج الصوت داخل ملصق الصورة الثابتة.</p>
-        <div class="tool-actions full"><button class="btn btn-outline" id="removeBgBtn">إزالة الخلفية</button><button class="btn btn-outline" id="exportBtn">تنزيل صورة PNG</button><button class="btn btn-green" id="publishBtn">إرسال للمراجعة</button></div>
+        <label>
+          اكتب على الملصق
+          <input id="captionInput" maxlength="60" placeholder="اكتب عبارة قصيرة...">
+        </label>
+
+        <label>
+          إيموجي
+          <select id="emojiInput">
+            <option value="">بدون</option>
+            <option>😂</option>
+            <option>❤️</option>
+            <option>🔥</option>
+            <option>😎</option>
+            <option>😭</option>
+            <option>👍</option>
+            <option>🤔</option>
+            <option>🥰</option>
+          </select>
+        </label>
+
+        <label>
+          اسم الملصق
+          <input id="titleInput" maxlength="50" placeholder="مثال: ضحكة جامدة">
+        </label>
+
+        <label>
+          القسم
+          <select id="newCategory">
+            <option>ضحك</option>
+            <option>ردود</option>
+            <option>حب</option>
+            <option>ألعاب</option>
+            <option>منوعات</option>
+          </select>
+        </label>
+
+        <label class="full">
+          صوت اختياري للمقطع
+          <input id="audioFile" type="file" accept="audio/*">
+        </label>
+
+        <p class="hint full">
+          الصوت يُرفق كملف منفصل ويظهر مع المقطع داخل الموقع.
+        </p>
+
+        <div class="tool-actions full">
+          <button class="btn btn-outline" id="removeBgBtn">إزالة الخلفية</button>
+          <button class="btn btn-outline" id="exportBtn">تنزيل صورة PNG</button>
+          <button class="btn btn-green" id="publishBtn">إرسال للمراجعة</button>
+        </div>
       </div>
     </div>
-    <aside class="studio-info"><div class="info-icon">✦</div><h3>اصنعها بطريقتك</h3><p>يمكنك تجهيز صورة مع نص وإيموجي، أو رفع GIF/فيديو، وإرفاق صوت منفصل للمحتوى المتحرك.</p><ul><li>معاينة قبل النشر</li><li>إرفاق صوت MP3 أو WAV</li><li>مراجعة من إدارة الموقع</li><li>مشاركة رابط التصميم</li></ul><div class="notice">تنبيه: إزالة الخلفية تحتاج اتصال إنترنت لتحميل محرك المعالجة أول مرة.</div></aside>
+
+    <aside class="studio-info">
+      <div class="info-icon">✦</div>
+      <h3>اصنعها بطريقتك</h3>
+      <p>
+        جهّز صورتك وأضف النص والإيموجي،
+        ثم أرسل التصميم للمراجعة.
+      </p>
+      <ul>
+        <li>معاينة قبل النشر</li>
+        <li>إرفاق صوت للمقطع</li>
+        <li>مراجعة من إدارة الموقع</li>
+        <li>مشاركة رابط التصميم</li>
+        <li>لا تحتاج إلى إنشاء حساب</li>
+      </ul>
+      <div class="notice">
+        جميع التصميمات تخضع للمراجعة قبل ظهورها في المعرض.
+      </div>
+    </aside>
   </div>
 </section>
-<section class="section packs-section" id="packs"><div class="section-heading"><div><span class="eyebrow">رتّب إبداعاتك</span><h2>حزم الملصقات</h2><p>اجمع تصاميمك المفضلة في مجموعات.</p></div></div><div class="pack-card"><div class="pack-icon">📦</div><div><h3>حزمك تبدأ من هنا</h3><p>بعد تسجيل الدخول ونشر الملصقات، يمكنك تنظيمها ومشاركتها كرابط مجموعة.</p></div><button class="btn btn-green" id="packBtn">إنشاء حزمة</button></div></section>
+
+<section class="section packs-section" id="packs">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">رتّب إبداعاتك</span>
+      <h2>حزم الملصقات</h2>
+      <p>اجمع تصاميمك المفضلة في مجموعات.</p>
+    </div>
+  </div>
+
+  <div class="pack-card">
+    <div class="pack-icon">📦</div>
+    <div>
+      <h3>حزم الملصقات</h3>
+      <p>قريباً ستتمكن من جمع الملصقات ومشاركتها في حزم.</p>
+    </div>
+    <button class="btn btn-green" id="packBtn">قريباً</button>
+  </div>
+</section>
+
 <section class="section admin-section hidden" id="adminPanel">
-  <div class="section-heading"><div><span class="eyebrow">إدارة الموقع</span><h2>لوحة تحكم الأدمن</h2><p>مراجعة المحتوى وإدارة المنشورات.</p></div><span class="admin-badge">ADMIN</span></div>
-  <div class="admin-stats"><div><b id="pendingCount">0</b><span>بانتظار المراجعة</span></div><div><b id="approvedCount">0</b><span>منشور</span></div></div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">إدارة الموقع</span>
+      <h2>لوحة تحكم الأدمن</h2>
+      <p>مراجعة المحتوى وإدارة المنشورات.</p>
+    </div>
+    <span class="admin-badge">ADMIN</span>
+  </div>
+
+  <div class="admin-stats">
+    <div><b id="pendingCount">0</b><span>بانتظار المراجعة</span></div>
+    <div><b id="approvedCount">0</b><span>منشور</span></div>
+  </div>
+
   <div id="pendingList" class="pending-list"></div>
 </section>
-<section class="section about" id="about"><span class="eyebrow">ABDO STICKERS</span><h2>مساحة تجمع الملصقات والإبداع</h2><p>شارك محتوى تملكه أو لديك إذن باستخدامه، واحترم حقوق أصحاب الصور والمقاطع والأصوات.</p><a class="channel-link" href="https://whatsapp.com/channel/0029Vb9DK2U8qIzwiVVocS2D" target="_blank" rel="noopener">📣 انضم إلى قناة واتساب</a></section>
+
+<section class="section about" id="about">
+  <span class="eyebrow">ABDO STICKERS</span>
+  <h2>مساحة تجمع الملصقات والإبداع</h2>
+  <p>
+    شارك محتوى تملكه أو لديك إذن باستخدامه،
+    واحترم حقوق أصحاب الصور والمقاطع والأصوات.
+  </p>
+  <a class="channel-link"
+    href="https://whatsapp.com/channel/0029Vb9DK2U8qIzwiVVocS2D"
+    target="_blank" rel="noopener">
+    📣 انضم إلى قناة واتساب
+  </a>
+</section>
+
 </main>
-<footer>© 2026 ABDO STICKERS · صُنع بشغف 💚</footer>
-<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" id="closeAuth">×</button><h2 id="authTitle">تسجيل الدخول</h2><p>استخدم بريدك الإلكتروني وكلمة المرور.</p><input id="authEmail" type="email" placeholder="البريد الإلكتروني"><input id="authPassword" type="password" placeholder="كلمة المرور"><button class="btn btn-green wide" id="authSubmit">دخول</button><button class="text-btn" id="toggleAuth">إنشاء حساب جديد</button><div id="authMessage" class="message"></div></div></div>
+
+<footer>
+  © 2026 ABDO STICKERS · صُنع بشغف 💚
+</footer>
+
 <div class="toast" id="toast"></div>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
