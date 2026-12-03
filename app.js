@@ -1,39 +1,45 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
-  getFirestore, collection, addDoc, getDocs, query,
-  where, orderBy, doc, getDoc, updateDoc, serverTimestamp
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
-  getStorage, ref, uploadBytes, getDownloadURL
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
 const $ = id => document.getElementById(id);
 
-let currentUser = null;
-let isAdmin = false;
-let isSignup = false;
 let selectedFile = null;
 let selectedAudio = null;
 let previewUrl = null;
+let galleryItems = [];
 
 function toast(message) {
   const el = $("toast");
   el.textContent = message;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 3000);
+
+  setTimeout(() => {
+    el.classList.remove("show");
+  }, 3000);
 }
 
 function validConfig() {
@@ -56,13 +62,21 @@ function mediaMarkup(item) {
   const url = safeText(item.mediaUrl || "");
 
   if (item.mediaType?.startsWith("video/")) {
-    return `<video src="${url}" controls playsinline></video>`;
+    return `
+      <video class="sticker-media"
+        src="${url}"
+        controls
+        playsinline
+        preload="metadata"></video>
+    `;
   }
 
-  return `<img class="sticker-media"
-    src="${url}"
-    alt="${safeText(item.title)}"
-    loading="lazy">`;
+  return `
+    <img class="sticker-media"
+      src="${url}"
+      alt="${safeText(item.title)}"
+      loading="lazy">
+  `;
 }
 
 function card(item) {
@@ -76,7 +90,7 @@ function card(item) {
 
       <p class="sticker-meta">
         ${safeText(item.category)}
-        · بواسطة ${safeText(item.ownerName || "عضو")}
+        · بواسطة ${safeText(item.ownerName || "زائر")}
       </p>
 
       ${item.audioUrl ? `
@@ -103,9 +117,12 @@ function card(item) {
 async function loadGallery() {
   if (!validConfig()) {
     $("galleryGrid").innerHTML =
-      '<div class="empty-state">أضف إعدادات Firebase أولاً.</div>';
+      '<div class="empty-state">إعدادات Firebase غير مكتملة.</div>';
     return;
   }
+
+  $("galleryGrid").innerHTML =
+    '<div class="empty-state">جارٍ تحميل الملصقات...</div>';
 
   try {
     const q = query(
@@ -116,16 +133,12 @@ async function loadGallery() {
 
     const snap = await getDocs(q);
 
-    const items = snap.docs.map(d => ({
+    galleryItems = snap.docs.map(d => ({
       id: d.id,
       ...d.data()
     }));
 
-    $("stickerCount").textContent = items.length;
-
-    $("galleryGrid").innerHTML = items.length
-      ? items.map(card).join("")
-      : '<div class="empty-state">لا توجد ملصقات منشورة بعد.</div>';
+    $("stickerCount").textContent = galleryItems.length;
 
     filterGallery();
 
@@ -133,7 +146,7 @@ async function loadGallery() {
     console.error(error);
 
     $("galleryGrid").innerHTML =
-      '<div class="empty-state">تعذر تحميل المعرض. راجع Firebase.</div>';
+      '<div class="empty-state">تعذر تحميل المعرض. راجع إعدادات Firebase.</div>';
   }
 }
 
@@ -141,14 +154,21 @@ function filterGallery() {
   const term = $("searchInput").value.trim().toLowerCase();
   const category = $("categoryFilter").value;
 
-  document.querySelectorAll(".sticker-card").forEach(el => {
-    const matchesText = el.innerText.toLowerCase().includes(term);
-    const matchesCategory =
-      !category || el.innerText.includes(category);
+  const items = galleryItems.filter(item => {
+    const matchesText =
+      `${item.title || ""} ${item.category || ""}`
+        .toLowerCase()
+        .includes(term);
 
-    el.style.display =
-      matchesText && matchesCategory ? "" : "none";
+    const matchesCategory =
+      !category || item.category === category;
+
+    return matchesText && matchesCategory;
   });
+
+  $("galleryGrid").innerHTML = items.length
+    ? items.map(card).join("")
+    : '<div class="empty-state">لا توجد ملصقات مطابقة.</div>';
 }
 
 $("searchInput").addEventListener("input", filterGallery);
@@ -158,119 +178,29 @@ $("galleryGrid").addEventListener("click", async event => {
   const button = event.target.closest("[data-share]");
   if (!button) return;
 
-  try {
-    await navigator.clipboard.writeText(location.href.split("#")[0]);
-    toast("تم نسخ رابط الموقع");
-  } catch {
-    toast("انسخ رابط الموقع من شريط العنوان");
-  }
-});
+  const item = galleryItems.find(
+    item => item.id === button.dataset.share
+  );
 
-// تسجيل الدخول
-
-function showAuth() {
-  $("authModal").classList.remove("hidden");
-  $("authMessage").textContent = "";
-}
-
-$("loginBtn").onclick = showAuth;
-
-$("closeAuth").onclick = () => {
-  $("authModal").classList.add("hidden");
-};
-
-$("toggleAuth").onclick = () => {
-  isSignup = !isSignup;
-
-  $("authTitle").textContent =
-    isSignup ? "إنشاء حساب" : "تسجيل الدخول";
-
-  $("authSubmit").textContent =
-    isSignup ? "إنشاء الحساب" : "دخول";
-
-  $("toggleAuth").textContent =
-    isSignup
-      ? "لديك حساب؟ تسجيل الدخول"
-      : "إنشاء حساب جديد";
-};
-
-$("authSubmit").onclick = async () => {
-  if (!validConfig()) {
-    $("authMessage").textContent =
-      "أكمل إعداد Firebase أولاً.";
-    return;
-  }
-
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-
-  if (!email || password.length < 6) {
-    $("authMessage").textContent =
-      "أدخل البريد وكلمة مرور 6 أحرف على الأقل.";
-    return;
-  }
+  if (!item) return;
 
   try {
-    if (isSignup) {
-      await createUserWithEmailAndPassword(auth, email, password);
+    const shareData = {
+      title: item.title || "ABDO STICKERS",
+      text: "شاهد هذا الملصق من ABDO STICKERS",
+      url: location.origin + location.pathname + "#gallery"
+    };
+
+    if (navigator.share) {
+      await navigator.share(shareData);
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      await navigator.clipboard.writeText(shareData.url);
+      toast("تم نسخ رابط الموقع");
     }
-
-    $("authModal").classList.add("hidden");
-    toast("تم تسجيل الدخول");
-
   } catch (error) {
-    $("authMessage").textContent = authError(error.code);
-  }
-};
-
-function authError(code) {
-  const errors = {
-    "auth/email-already-in-use": "البريد مستخدم بالفعل",
-    "auth/invalid-email": "البريد غير صحيح",
-    "auth/weak-password": "كلمة المرور ضعيفة",
-    "auth/invalid-credential": "بيانات الدخول غير صحيحة",
-    "auth/network-request-failed": "تحقق من اتصال الإنترنت"
-  };
-
-  return errors[code] || "حدث خطأ، راجع البيانات وحاول مرة أخرى.";
-}
-
-$("logoutBtn").onclick = () => signOut(auth);
-
-// التحقق من المستخدم والأدمن
-
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  isAdmin = false;
-
-  if (user) {
-    $("userLabel").textContent = user.email;
-    $("loginBtn").classList.add("hidden");
-    $("logoutBtn").classList.remove("hidden");
-
-    try {
-      const profile = await getDoc(doc(db, "users", user.uid));
-
-      isAdmin =
-        profile.exists() &&
-        profile.data().role === "admin";
-
-    } catch (error) {
-      console.error(error);
+    if (error.name !== "AbortError") {
+      toast("تعذرت المشاركة");
     }
-
-  } else {
-    $("userLabel").textContent = "زائر";
-    $("loginBtn").classList.remove("hidden");
-    $("logoutBtn").classList.add("hidden");
-  }
-
-  $("adminPanel").classList.toggle("hidden", !isAdmin);
-
-  if (isAdmin) {
-    loadPending();
   }
 });
 
@@ -281,6 +211,27 @@ $("mediaFile").addEventListener("change", event => {
 
   if (!selectedFile) return;
 
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/gif",
+    "video/mp4",
+    "video/webm"
+  ];
+
+  if (!allowedTypes.includes(selectedFile.type)) {
+    selectedFile = null;
+    event.target.value = "";
+    return toast("نوع الملف غير مدعوم");
+  }
+
+  if (selectedFile.size > 20 * 1024 * 1024) {
+    selectedFile = null;
+    event.target.value = "";
+    return toast("الحد الأقصى للملف 20 ميجابايت");
+  }
+
   if (previewUrl) URL.revokeObjectURL(previewUrl);
 
   previewUrl = URL.createObjectURL(selectedFile);
@@ -289,7 +240,8 @@ $("mediaFile").addEventListener("change", event => {
 
   if (selectedFile.type.startsWith("video/")) {
     wrap.innerHTML = `
-      <video src="${previewUrl}" controls playsinline></video>
+      <video src="${previewUrl}"
+        controls playsinline></video>
     `;
   } else {
     wrap.innerHTML = `
@@ -303,9 +255,15 @@ $("mediaFile").addEventListener("change", event => {
 
 $("audioFile").addEventListener("change", event => {
   selectedAudio = event.target.files[0] || null;
+
+  if (selectedAudio && selectedAudio.size > 10 * 1024 * 1024) {
+    selectedAudio = null;
+    event.target.value = "";
+    toast("حجم الصوت أكبر من 10 ميجابايت");
+  }
 });
 
-// الكتابة والإيموجي
+// النص والإيموجي
 
 function updateOverlays() {
   const wrap = $("previewWrap");
@@ -315,19 +273,15 @@ function updateOverlays() {
 
   if ($("captionInput").value) {
     const text = document.createElement("div");
-
     text.className = "preview-caption";
     text.textContent = $("captionInput").value;
-
     wrap.append(text);
   }
 
   if ($("emojiInput").value) {
     const emoji = document.createElement("div");
-
     emoji.className = "preview-emoji";
     emoji.textContent = $("emojiInput").value;
-
     wrap.append(emoji);
   }
 }
@@ -343,9 +297,8 @@ $("removeBgBtn").onclick = async () => {
   }
 
   const button = $("removeBgBtn");
-
   button.disabled = true;
-  button.textContent = "جارٍ إزالة الخلفية...";
+  button.textContent = "جارٍ المعالجة...";
 
   try {
     const mod = await import(
@@ -365,8 +318,7 @@ $("removeBgBtn").onclick = async () => {
     previewUrl = URL.createObjectURL(selectedFile);
 
     $("previewWrap").innerHTML = `
-      <img id="previewImage"
-        src="${previewUrl}" alt="بدون خلفية">
+      <img src="${previewUrl}" alt="بدون خلفية">
     `;
 
     updateOverlays();
@@ -374,8 +326,7 @@ $("removeBgBtn").onclick = async () => {
 
   } catch (error) {
     console.error(error);
-    toast("تعذرت إزالة الخلفية. جرّب صورة أخرى.");
-
+    toast("تعذرت إزالة الخلفية");
   } finally {
     button.disabled = false;
     button.textContent = "إزالة الخلفية";
@@ -386,13 +337,12 @@ $("removeBgBtn").onclick = async () => {
 
 $("exportBtn").onclick = async () => {
   if (!selectedFile || !selectedFile.type.startsWith("image/")) {
-    return toast("تنزيل PNG متاح للصور فقط");
+    return toast("اختر صورة أولاً");
   }
 
   try {
     const img = new Image();
     img.src = previewUrl;
-
     await img.decode();
 
     const canvas = document.createElement("canvas");
@@ -414,7 +364,6 @@ $("exportBtn").onclick = async () => {
 
     if (text) {
       const y = canvas.height - Math.max(25, canvas.height * .08);
-
       ctx.strokeText(text, canvas.width / 2, y);
       ctx.fillText(text, canvas.width / 2, y);
     }
@@ -425,22 +374,25 @@ $("exportBtn").onclick = async () => {
     }
 
     canvas.toBlob(blob => {
-      const link = document.createElement("a");
+      if (!blob) return toast("تعذر تجهيز الصورة");
+
       const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
 
       link.href = url;
       link.download = "abdo-sticker.png";
       link.click();
 
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, "image/png");
 
   } catch (error) {
+    console.error(error);
     toast("تعذر تجهيز الصورة");
   }
 };
 
-// رفع الملفات إلى Firebase
+// رفع الملفات
 
 async function uploadFile(file, path) {
   const storageRef = ref(storage, path);
@@ -449,29 +401,26 @@ async function uploadFile(file, path) {
     contentType: file.type
   });
 
-  return await getDownloadURL(storageRef);
+  return getDownloadURL(storageRef);
 }
 
-// نشر الملصق للمراجعة
+// إرسال التصميم للمراجعة
 
 $("publishBtn").onclick = async () => {
-  if (!currentUser) return showAuth();
+  if (!validConfig()) {
+    return toast("إعدادات Firebase غير مكتملة");
+  }
 
   if (!selectedFile) {
     return toast("اختر صورة أو فيديو أولاً");
-  }
-
-  if (!validConfig()) {
-    return toast("أكمل إعداد Firebase أولاً");
   }
 
   const title =
     $("titleInput").value.trim() || "ملصق جديد";
 
   const button = $("publishBtn");
-
   button.disabled = true;
-  button.textContent = "جارٍ الرفع...";
+  button.textContent = "جارٍ الإرسال...";
 
   try {
     const id = crypto.randomUUID();
@@ -483,7 +432,7 @@ $("publishBtn").onclick = async () => {
 
     const mediaUrl = await uploadFile(
       selectedFile,
-      `uploads/${currentUser.uid}/${id}-${safeName}`
+      `uploads/anonymous/${id}-${safeName}`
     );
 
     let audioUrl = "";
@@ -496,7 +445,7 @@ $("publishBtn").onclick = async () => {
 
       audioUrl = await uploadFile(
         selectedAudio,
-        `audio/${currentUser.uid}/${id}-${audioName}`
+        `audio/anonymous/${id}-${audioName}`
       );
     }
 
@@ -508,13 +457,13 @@ $("publishBtn").onclick = async () => {
       audioUrl,
       caption: $("captionInput").value,
       emoji: $("emojiInput").value,
-      ownerId: currentUser.uid,
-      ownerName: currentUser.email.split("@")[0],
+      ownerId: "anonymous",
+      ownerName: "زائر",
       status: "pending",
       createdAt: serverTimestamp()
     });
 
-    toast("تم إرسال التصميم للمراجعة");
+    toast("تم إرسال التصميم للمراجعة بنجاح");
 
     $("titleInput").value = "";
     $("captionInput").value = "";
@@ -524,108 +473,27 @@ $("publishBtn").onclick = async () => {
     selectedFile = null;
     selectedAudio = null;
 
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+
     $("previewWrap").innerHTML =
       '<div class="preview-placeholder">ستظهر معاينة التصميم هنا</div>';
 
   } catch (error) {
     console.error(error);
-    toast("فشل الرفع. راجع إعدادات Firebase.");
-
+    toast("فشل الإرسال. راجع إعدادات Firebase وقواعد الحماية.");
   } finally {
     button.disabled = false;
     button.textContent = "إرسال للمراجعة";
   }
 };
 
-// لوحة تحكم الأدمن
-
-async function loadPending() {
-  if (!isAdmin) return;
-
-  try {
-    const snap = await getDocs(
-      query(
-        collection(db, "stickers"),
-        where("status", "==", "pending")
-      )
-    );
-
-    const items = snap.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    $("pendingCount").textContent = items.length;
-    $("approvedCount").textContent = "—";
-
-    $("pendingList").innerHTML = items.length
-      ? items.map(item => `
-        <div class="pending-item">
-          ${item.mediaType?.startsWith("video/")
-            ? `<video src="${safeText(item.mediaUrl)}"></video>`
-            : `<img src="${safeText(item.mediaUrl)}">`
-          }
-
-          <div>
-            <b>${safeText(item.title)}</b>
-            <p>${safeText(item.category)} · ${safeText(item.ownerName)}</p>
-            ${item.audioUrl ? "<small>يتضمن صوتاً مرفقاً</small>" : ""}
-          </div>
-
-          <button class="btn btn-green"
-            data-approve="${item.id}">
-            نشر
-          </button>
-
-          <button class="btn btn-outline"
-            data-reject="${item.id}">
-            رفض
-          </button>
-        </div>
-      `).join("")
-      : '<div class="empty-state">لا توجد طلبات معلقة.</div>';
-
-  } catch (error) {
-    console.error(error);
-
-    $("pendingList").innerHTML =
-      '<div class="empty-state">تعذر تحميل الطلبات.</div>';
-  }
-}
-
-$("pendingList").addEventListener("click", async event => {
-  const approve = event.target.closest("[data-approve]");
-  const reject = event.target.closest("[data-reject]");
-
-  if (!approve && !reject) return;
-
-  const button = approve || reject;
-  const id = button.dataset[approve ? "approve" : "reject"];
-
-  try {
-    await updateDoc(doc(db, "stickers", id), {
-      status: approve ? "approved" : "rejected",
-      reviewedAt: serverTimestamp(),
-      reviewedBy: currentUser.uid
-    });
-
-    toast(approve ? "تم نشر الملصق" : "تم رفض الملصق");
-
-    loadPending();
-    loadGallery();
-
-  } catch (error) {
-    console.error(error);
-    toast("تعذر تنفيذ الإجراء");
-  }
-});
-
 // الحزم
 
 $("packBtn").onclick = () => {
-  if (!currentUser) return showAuth();
-
-  toast("ميزة الحزم قيد الإعداد حالياً.");
+  toast("ميزة الحزم قيد التطوير");
 };
+
+// بدء الموقع
 
 loadGallery();
