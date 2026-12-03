@@ -1,3 +1,4 @@
+
 rules_version = '2';
 
 service firebase.storage {
@@ -8,28 +9,38 @@ service firebase.storage {
     }
 
     function isAdmin() {
-      return signedIn() &&
-        firestore.get(
-          /databases/(default)/documents/users/$(request.auth.uid)
-        ).data.role == "admin";
+      return signedIn()
+        && request.auth.token.email == "abdosaad200692@gmail.com";
     }
 
+    // الصور والفيديوهات
     match /uploads/{uid}/{fileName} {
       allow read: if true;
 
-      allow write: if signedIn()
+      allow create: if signedIn()
         && request.auth.uid == uid
         && request.resource.size < 20 * 1024 * 1024
         && request.resource.contentType.matches('image/.*|video/.*');
+
+      allow update, delete: if isAdmin();
     }
 
+    // الملفات الصوتية
     match /audio/{uid}/{fileName} {
       allow read: if true;
 
-      allow write: if signedIn()
+      allow create: if signedIn()
         && request.auth.uid == uid
         && request.resource.size < 12 * 1024 * 1024
         && request.resource.contentType.matches('audio/.*');
+
+      allow update, delete: if isAdmin();
+    }
+
+    // الأدمن يستطيع إدارة جميع الملفات
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
   }
 }
